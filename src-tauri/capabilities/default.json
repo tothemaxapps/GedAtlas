@@ -11,7 +11,12 @@
     "fs:default",
     {
       "identifier": "fs:allow-read-dir",
-      "allow": [{ "path": "**" }]
+      "allow": [
+        { "path": "$HOME/**" },
+        { "path": "$DOCUMENT/**" },
+        { "path": "$PICTURE/**" },
+        { "path": "$DOWNLOAD/**" }
+      ]
     }
   ]
 }

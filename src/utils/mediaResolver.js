@@ -117,11 +117,32 @@ export function indexBrowserMediaFiles(fileList) {
   };
 }
 
+export function isSafeMediaUrl(url) {
+  if (!url) return false;
+  const trimmed = String(url).trim();
+  if (!trimmed) return false;
+  // Block dangerous schemes (javascript:, vbscript:, data:text/html, file:, etc.)
+  const schemeMatch = trimmed.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/);
+  if (!schemeMatch) {
+    // Relative path without scheme
+    return !trimmed.startsWith('//');
+  }
+  const scheme = schemeMatch[1].toLowerCase();
+  if (scheme === 'data') {
+    return /^data:image\/(png|jpeg|jpg|gif|webp|bmp);base64,/i.test(trimmed);
+  }
+  return ['http', 'https', 'blob', 'asset', 'tauri'].includes(scheme);
+}
+
 export function resolveMediaUrl(rawPath, mediaIndex) {
   if (!rawPath) return '';
   const trimmed = String(rawPath).trim();
   if (/^(https?:|blob:|data:|asset:|tauri:)/i.test(trimmed)) {
-    return trimmed;
+    return isSafeMediaUrl(trimmed) ? trimmed : '';
+  }
+  if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !/^[a-zA-Z]:[\\/]/.test(trimmed)) {
+    // Reject unknown/dangerous URI schemes like javascript: while allowing Windows drive letters (C:\...)
+    return '';
   }
   if (!mediaIndex) return trimmed;
 

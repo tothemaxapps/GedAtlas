@@ -131,7 +131,17 @@ export default function App() {
     setRootPersonId(null);
     setSelectedPersonId(null);
     setSearchQuery('');
+    replaceMediaIndex(null);
   };
+
+  // Cleanup browser object URLs on unmount
+  useEffect(() => {
+    return () => {
+      if (mediaIndex?.objectUrls?.length) {
+        mediaIndex.objectUrls.forEach((u) => URL.revokeObjectURL(u));
+      }
+    };
+  }, [mediaIndex]);
 
   // Build recursive tree for the selected root, direction and depth
   const currentTreeData = useMemo(() => {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, ZoomIn, ZoomOut, RotateCcw, ExternalLink, FileText } from 'lucide-react';
-import { isPdfPath } from '../utils/mediaResolver';
+import { isPdfPath, isSafeMediaUrl } from '../utils/mediaResolver';
 
 export default function ActModal({ act, onClose }) {
   const [currentPage, setCurrentPage] = useState(1);
@@ -16,7 +16,8 @@ export default function ActModal({ act, onClose }) {
 
   if (!act) return null;
 
-  const currentFile = currentPage === 2 && act.fileP2 ? act.fileP2 : act.file;
+  const rawSelected = currentPage === 2 && act.fileP2 ? act.fileP2 : act.file;
+  const currentFile = isSafeMediaUrl(rawSelected) ? rawSelected : '';
   const rawCurrentFile = currentPage === 2 && act.rawFileP2 ? act.rawFileP2 : (act.rawFile || currentFile);
   const isPdf = isPdfPath(rawCurrentFile) || isPdfPath(currentFile);
 
@@ -128,15 +129,17 @@ export default function ActModal({ act, onClose }) {
             <span className="font-semibold text-slate-700">Personnes concernées :</span>
             <span className="text-slate-600">{act.personNames?.join(', ')}</span>
           </div>
-          <a
-            href={currentFile}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-brand-600 hover:underline font-medium"
-          >
-            <span>Ouvrir l'image originale</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          {currentFile && (
+            <a
+              href={currentFile}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1 text-brand-600 hover:underline font-medium"
+            >
+              <span>Ouvrir l'image originale</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
         </div>
       </div>
     </div>
