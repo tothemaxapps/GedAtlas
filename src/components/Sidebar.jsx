@@ -10,7 +10,9 @@ import {
   BookOpen,
   Upload,
   RotateCcw,
-  FolderOpen
+  FolderOpen,
+  ArrowLeft,
+  Type
 } from 'lucide-react';
 import { isTauri } from '@tauri-apps/api/core';
 import { getProminentRoots } from '../utils/treeHelpers';
@@ -39,7 +41,11 @@ export default function Sidebar({
   onResetDefaultTree,
   mediaIndex,
   onPickTauriMediaFolder,
-  onBrowserMediaFiles
+  onBrowserMediaFiles,
+  largeText = false,
+  onToggleLargeText,
+  previousRootName = '',
+  onGoBackRoot
 }) {
   const fileInputRef = useRef(null);
   const mediaFolderInputRef = useRef(null);
@@ -95,7 +101,7 @@ export default function Sidebar({
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 via-indigo-600 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-brand-500/30 ring-2 ring-white/10 shrink-0">
             <span className="font-serif tracking-tight drop-shadow-sm">{brandInitial}</span>
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className="font-bold text-sm text-white leading-tight truncate">
               {familyTitle}
             </h1>
@@ -104,6 +110,20 @@ export default function Sidebar({
             </p>
           </div>
         </div>
+        {onToggleLargeText && (
+          <button
+            onClick={onToggleLargeText}
+            className={`px-2 py-1 rounded-lg text-[11px] font-bold border transition shrink-0 flex items-center gap-1 ${
+              largeText
+                ? 'bg-brand-600 border-brand-500 text-white'
+                : 'bg-slate-800 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-700'
+            }`}
+            title={largeText ? 'Revenir à la taille normale' : 'Agrandir le texte pour plus de confort'}
+          >
+            <Type className="w-3.5 h-3.5" />
+            <span>A+</span>
+          </button>
+        )}
       </div>
 
       {/* Quick Search */}
@@ -180,9 +200,20 @@ export default function Sidebar({
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-200 flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-brand-400" />
-              Racine de l'arbre
+              Personne centrale
             </span>
           </div>
+
+          {previousRootName && onGoBackRoot && (
+            <button
+              onClick={onGoBackRoot}
+              className="w-full flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-700 border border-slate-700 text-brand-300 text-[11px] font-semibold transition text-left"
+              title={`Revenir à ${previousRootName}`}
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Revenir à {previousRootName}</span>
+            </button>
+          )}
 
           <select
             value={rootPersonId || ''}
@@ -196,10 +227,10 @@ export default function Sidebar({
             ))}
           </select>
 
-          {/* Direction : Ascendants vs Descendants */}
+          {/* Direction : Ancêtres vs Descendants */}
           <div className="pt-1">
             <span className="text-[11px] font-medium text-slate-300 block mb-1.5">
-              Direction généalogique :
+              Afficher :
             </span>
             <div className="grid grid-cols-2 gap-1 bg-slate-900 p-1 rounded-lg border border-slate-700/80">
               <button
@@ -210,7 +241,7 @@ export default function Sidebar({
                     : 'text-slate-400 hover:text-white hover:bg-slate-800'
                 }`}
               >
-                Ascendants
+                Ancêtres
               </button>
               <button
                 onClick={() => setTreeDirection && setTreeDirection('descendants')}
@@ -267,7 +298,7 @@ export default function Sidebar({
           </div>
           <div className="p-1.5 bg-slate-800/80 rounded-lg border border-slate-700/60">
             <div className="text-xs font-bold text-brand-400">{totalActs}</div>
-            <div className="text-[9px] text-slate-400">Actes OBJE</div>
+            <div className="text-[9px] text-slate-400">Photos &amp; Actes</div>
           </div>
         </div>
 

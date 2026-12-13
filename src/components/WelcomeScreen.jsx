@@ -24,9 +24,8 @@ export default function WelcomeScreen({ onImportGedcomFile, onLoadDemo, isDraggi
             GedAtlas
           </h1>
           <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-            Visionneuse généalogique locale pour explorer vos fichiers{' '}
-            <span className="font-semibold text-white">GEDCOM</span> (.ged) avec arbres
-            interactifs, carte géographique et fiches détaillées.
+            Explorez facilement l’histoire de votre famille : arbres interactifs, carte des
+            communes, portraits et actes d’état civil.
           </p>
         </div>
 
@@ -50,14 +49,15 @@ export default function WelcomeScreen({ onImportGedcomFile, onLoadDemo, isDraggi
             <Upload className="w-6 h-6" />
           </div>
           <p className="text-base sm:text-lg font-semibold text-white">
-            Glissez-déposez un fichier <code className="text-brand-300">.ged</code> ici
+            Ouvrir l’arbre familial
           </p>
           <p className="text-xs sm:text-sm text-slate-400 mt-1">
-            ou cliquez pour parcourir votre ordinateur (GEDCOM 5.5, 5.5.1 et 7.0)
+            Cliquez ici ou déposez votre fichier <code className="text-brand-300">.ged</code>{' '}
+            (lecture 100 % sur votre ordinateur)
           </p>
           <div className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold shadow-lg shadow-brand-600/25 transition-colors">
             <Upload className="w-4 h-4" />
-            <span>Ouvrir un fichier GEDCOM</span>
+            <span>Choisir un fichier sur l’ordinateur</span>
           </div>
         </div>
 
@@ -65,10 +65,10 @@ export default function WelcomeScreen({ onImportGedcomFile, onLoadDemo, isDraggi
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={onLoadDemo}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-colors"
           >
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>Découvrir avec un arbre de démonstration</span>
+            <span>Découvrir avec un exemple</span>
           </button>
         </div>
 

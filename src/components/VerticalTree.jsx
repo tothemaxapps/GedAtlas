@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useMemo } from 'react';
 import PersonCard from './PersonCard';
-import { ZoomIn, ZoomOut, RotateCcw, Users } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, Users, ArrowLeft } from 'lucide-react';
 import { getImmediateFamily } from '../utils/treeHelpers';
 
 export default function VerticalTree({
@@ -14,7 +14,9 @@ export default function VerticalTree({
   setZoomLevel,
   individuals,
   families,
-  treeDirection = 'ascendants' // 'ascendants' | 'descendants'
+  treeDirection = 'ascendants', // 'ascendants' | 'descendants'
+  previousRootName = '',
+  onGoBackRoot
 }) {
   const containerRef = useRef(null);
   const [isPanning, setIsPanning] = useState(false);
@@ -217,33 +219,46 @@ export default function VerticalTree({
         isPanning ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
+      {/* Floating Back Button when navigating roots */}
+      {previousRootName && onGoBackRoot && (
+        <button
+          onClick={onGoBackRoot}
+          className="absolute top-4 left-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md text-xs font-semibold text-slate-700 hover:text-brand-700 hover:border-brand-300 transition select-none"
+        >
+          <ArrowLeft className="w-4 h-4 text-brand-600" />
+          <span>Revenir à {previousRootName}</span>
+        </button>
+      )}
+
       {/* Floating Zoom & Pan Controls on Canvas */}
-      <div className="absolute bottom-5 left-5 z-20 flex items-center bg-white/90 backdrop-blur-md p-1 rounded-2xl border border-slate-200 shadow-md gap-1 select-none">
+      <div className="absolute bottom-5 left-5 z-20 flex items-center bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200 shadow-md gap-1 select-none">
         <button
           onClick={() => setZoomLevel((z) => Math.max(0.3, +(z - 0.15).toFixed(2)))}
-          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition"
+          className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition flex items-center gap-1"
           title="Dézoomer (-)"
         >
           <ZoomOut className="w-4 h-4" />
+          <span className="hidden sm:inline">−</span>
         </button>
         <span className="text-xs font-bold text-slate-800 px-2 min-w-[45px] text-center">
           {Math.round(zoomLevel * 100)}%
         </span>
         <button
           onClick={() => setZoomLevel((z) => Math.min(2.5, +(z + 0.15).toFixed(2)))}
-          className="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition"
+          className="px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition flex items-center gap-1"
           title="Zoomer (+)"
         >
           <ZoomIn className="w-4 h-4" />
+          <span className="hidden sm:inline">+</span>
         </button>
         <div className="w-[1px] h-5 bg-slate-200 mx-0.5"></div>
         <button
           onClick={handleReset}
-          className="px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5"
+          className="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition flex items-center gap-1.5"
           title="Recentrer et réinitialiser le zoom"
         >
           <RotateCcw className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">Recentrer</span>
+          <span>Recentrer</span>
         </button>
       </div>
 

@@ -18,14 +18,39 @@ import {
   resolveMediaUrl
 } from './utils/mediaResolver';
 
+const LAST_GED_KEY = 'gedatlas_last_ged_v1';
+const LARGE_TEXT_KEY = 'gedatlas_large_text_v1';
+
 export default function App() {
-  const [gedcomData, setGedcomData] = useState(null);
+  const [gedcomData, setGedcomData] = useState(() => {
+    try {
+      const saved = localStorage.getItem(LAST_GED_KEY);
+      if (saved) {
+        const { name, text } = JSON.parse(saved);
+        if (text) {
+          const parsed = parseGedcomString(text, name || 'arbre.ged');
+          if (Object.keys(parsed.individuals).length > 0) return parsed;
+        }
+      }
+    } catch {
+      // Ignore invalid or missing cache
+    }
+    return null;
+  });
   const [mediaIndex, setMediaIndex] = useState(null);
   const [isDraggingFile, setIsDraggingFile] = useState(false);
+  const [largeText, setLargeText] = useState(() => {
+    try {
+      return localStorage.getItem(LARGE_TEXT_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
 
   const [viewMode, setViewMode] = useState('htree'); // 'htree', 'vtree', 'grid', 'map'
   const [selectedPersonId, setSelectedPersonId] = useState(null);
-  const [rootPersonId, setRootPersonId] = useState(null);
+  const [rootPersonId, setRootPersonId] = useState(() => gedcomData?.metadata?.bestRootId || null);
+  const [rootHistory, setRootHistory] = useState([]);
   const [depth, setDepth] = useState(5);
   const [treeDirection, setTreeDirection] = useState('ascendants'); // 'ascendants' | 'descendants'
   const [zoomLevel, setZoomLevel] = useState(1.0);
@@ -95,9 +120,19 @@ export default function App() {
   const familyTitle = gedcomData?.metadata?.familyTitle || 'GedAtlas';
   const sourceFile = gedcomData?.metadata?.sourceFile || '';
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('large-text', largeText);
+    try {
+      localStorage.setItem(LARGE_TEXT_KEY, String(largeText));
+    } catch {
+      // Ignore
+    }
+  }, [largeText]);
+
   const loadParsedGedcom = (parsed) => {
     setGedcomData(parsed);
     setRootPersonId(parsed.metadata.bestRootId);
+    setRootHistory([]);
     setSelectedPersonId(null);
     setSearchQuery('');
     setZoomLevel(1.0);
@@ -113,6 +148,13 @@ export default function App() {
         alert("Aucun individu (INDI) n'a été trouvé dans ce fichier GEDCOM.");
         return;
       }
+      if (text.length < 4 * 1024 * 1024) {
+        try {
+          localStorage.setItem(LAST_GED_KEY, JSON.stringify({ name: file.name, text }));
+        } catch {
+          // Ignore quota errors on large files
+        }
+      }
       loadParsedGedcom(parsed);
     } catch (err) {
       console.error('Erreur de lecture GEDCOM :', err);
@@ -127,8 +169,14 @@ export default function App() {
   };
 
   const handleCloseTree = () => {
+    try {
+      localStorage.removeItem(LAST_GED_KEY);
+    } catch {
+      // Ignore
+    }
     setGedcomData(null);
     setRootPersonId(null);
+    setRootHistory([]);
     setSelectedPersonId(null);
     setSearchQuery('');
     replaceMediaIndex(null);
@@ -172,9 +220,23 @@ export default function App() {
   };
 
   const handleSetRoot = (id) => {
+    if (id && id !== rootPersonId && rootPersonId) {
+      setRootHistory((prev) => [...prev.slice(-14), rootPersonId]);
+    }
     setRootPersonId(id);
     setSelectedPersonId(id);
   };
+
+  const handleGoBackRoot = () => {
+    if (rootHistory.length === 0) return;
+    const prevId = rootHistory[rootHistory.length - 1];
+    setRootHistory((prev) => prev.slice(0, -1));
+    setRootPersonId(prevId);
+    setSelectedPersonId(prevId);
+  };
+
+  const previousRootName =
+    rootHistory.length > 0 ? individuals[rootHistory[rootHistory.length - 1]]?.name || '' : '';
 
   // Drag & Drop a .ged file anywhere on the window
   const handleDragOver = (e) => {
@@ -246,6 +308,10 @@ export default function App() {
         mediaIndex={mediaIndex}
         onPickTauriMediaFolder={handlePickTauriMediaFolder}
         onBrowserMediaFiles={handleBrowserMediaFiles}
+        largeText={largeText}
+        onToggleLargeText={() => setLargeText((v) => !v)}
+        previousRootName={previousRootName}
+        onGoBackRoot={handleGoBackRoot}
       />
 
       {/* Desktop Left Sidebar */}
@@ -273,6 +339,10 @@ export default function App() {
         mediaIndex={mediaIndex}
         onPickTauriMediaFolder={handlePickTauriMediaFolder}
         onBrowserMediaFiles={handleBrowserMediaFiles}
+        largeText={largeText}
+        onToggleLargeText={() => setLargeText((v) => !v)}
+        previousRootName={previousRootName}
+        onGoBackRoot={handleGoBackRoot}
       />
 
       {/* Main Interactive Stage */}
@@ -291,6 +361,8 @@ export default function App() {
               individuals={individuals}
               families={families}
               treeDirection={treeDirection}
+              previousRootName={previousRootName}
+              onGoBackRoot={handleGoBackRoot}
             />
           )}
 
@@ -307,6 +379,8 @@ export default function App() {
               individuals={individuals}
               families={families}
               treeDirection={treeDirection}
+              previousRootName={previousRootName}
+              onGoBackRoot={handleGoBackRoot}
             />
           )}
 

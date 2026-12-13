@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  html.large-text {
+    font-size: 18.5px;
+  }
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;

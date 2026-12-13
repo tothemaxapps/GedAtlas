@@ -94,9 +94,11 @@ export default function ActModal({ act, onClose }) {
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition ml-1"
+              className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition ml-1 flex items-center gap-1.5 text-xs font-semibold"
+              title="Fermer la visionneuse"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
+              <span>Fermer</span>
             </button>
           </div>
         </div>
