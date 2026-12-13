@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Custom sleek neutral scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Canvas subtle dot pattern */
+.canvas-grid {
+  background-color: #ffffff;
+  background-image: radial-gradient(#e2e8f0 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Tree Connectors CSS (Horizontal Tree) */
+.tree-container {
+  display: inline-flex;
+  align-items: center;
+  padding: 40px;
+  min-width: max-content;
+}
+
+.tree-branch {
+  display: flex;
+  align-items: center;
+}
+
+.tree-parents {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  margin-left: 40px;
+}
+
+.tree-parents::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-parent-item {
+  position: relative;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.tree-parent-item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-parent-item:first-child::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  bottom: 0;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-parent-item:last-child::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 50%;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-parent-item:only-child::after {
+  display: none;
+}
+
+/* Vertical Tree Connectors (Ancestors Top -> Child Bottom) */
+.vtree-container {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  min-width: max-content;
+}
+
+.vtree-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vtree-parents {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 36px;
+}
+
+.vtree-parents::after {
+  content: '';
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background-color: #cbd5e1;
+}
+
+.vtree-parent-item {
+  position: relative;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vtree-parent-item::before {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background-color: #cbd5e1;
+}
+
+.vtree-parent-item:first-child::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  right: 0;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.vtree-parent-item:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  right: 50%;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.vtree-parent-item:only-child::after {
+  display: none;
+}
+
+/* Children / Descendants Connectors (Horizontal Tree) */
+.tree-children {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  margin-left: 40px;
+}
+
+.tree-children::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-child-item {
+  position: relative;
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+}
+
+.tree-child-item::before {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  width: 20px;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-child-item:first-child::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  bottom: 0;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-child-item:last-child::after {
+  content: '';
+  position: absolute;
+  left: -20px;
+  top: 0;
+  bottom: 50%;
+  width: 2px;
+  background-color: #cbd5e1;
+}
+
+.tree-child-item:only-child::after {
+  display: none;
+}
+
+/* Children / Descendants Connectors (Vertical Tree: Root Top -> Children Bottom) */
+.vtree-children {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  position: relative;
+  margin-top: 36px;
+}
+
+.vtree-children::before {
+  content: '';
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background-color: #cbd5e1;
+}
+
+.vtree-child-item {
+  position: relative;
+  padding: 0 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vtree-child-item::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 2px;
+  height: 18px;
+  background-color: #cbd5e1;
+}
+
+.vtree-child-item:first-child::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  right: 0;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.vtree-child-item:last-child::after {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 50%;
+  height: 2px;
+  background-color: #cbd5e1;
+}
+
+.vtree-child-item:only-child::after {
+  display: none;
+}
