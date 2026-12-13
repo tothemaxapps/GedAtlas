@@ -47,7 +47,7 @@ export default function App() {
     }
   });
 
-  const [viewMode, setViewMode] = useState('htree'); // 'htree', 'vtree', 'grid', 'map'
+  const [viewMode, setViewMode] = useState('vtree'); // 'htree', 'vtree', 'grid', 'map'
   const [selectedPersonId, setSelectedPersonId] = useState(null);
   const [rootPersonId, setRootPersonId] = useState(() => gedcomData?.metadata?.bestRootId || null);
   const [rootHistory, setRootHistory] = useState([]);
